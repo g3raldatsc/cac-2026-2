@@ -1,0 +1,39 @@
+{
+ "bahaya": {
+  "himpunan_fitur": "A",
+  "parameter": {
+   "RF A": {
+    "nilai_dalam": 0.6034,
+    "n_estimators": 400,
+    "min_samples_leaf": 3,
+    "max_features": 0.26805584361112716,
+    "max_depth": 15
+   },
+   "XGBoost A": {
+    "nilai_dalam": 0.6005,
+    "n_estimators": 350,
+    "learning_rate": 0.018398452834161007,
+    "max_depth": 6,
+    "min_child_weight": 25,
+    "subsample": 0.7773375414286542,
+    "colsample_bytree": 0.5317793969946183,
+    "reg_lambda": 0.1684162808310279,
+    "monoton": true
+   }
+  }
+ },
+ "ketahanan": {
+  "model": "regresi linier",
+  "fitur": [
+   "tutupan_awal",
+   "selang"
+  ],
+  "penyetelan": "tidak dijalankan karena kriteria pertama tidak terpenuhi",
+  "status_kriteria": {
+   "pertama": "tidak terpenuhi",
+   "kedua": "tidak terpenuhi",
+   "ketiga": "tidak terpenuhi",
+   "keempat": "tidak terpenuhi"
+  }
+ }
+}

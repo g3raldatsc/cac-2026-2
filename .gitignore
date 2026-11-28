@@ -1,0 +1,33 @@
+# Lingkungan virtual
+z_cac_3/
+.venv/
+venv/
+env/
+
+# Rahasia dan kredensial
+Rahasia/
+.env
+.env.*
+secrets.toml
+.streamlit/secrets.toml
+*.pem
+*.key
+
+# Python dan Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+*.egg-info/
+
+# Berkas sistem dan editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+
+# Sementara
+*.log
+tmp/
+temp/
+~$*
