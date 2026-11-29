@@ -1,0 +1,37 @@
+{
+ "kolom_fitur": [
+  "TSA_DHW",
+  "TSA_Frequency",
+  "SSTA_DHW",
+  "SSTA_Frequency",
+  "TSA",
+  "SSTA",
+  "Temperature_Kelvin_C",
+  "log_jarak_pantai",
+  "log_kekeruhan",
+  "Cyclone_Frequency",
+  "paparan_ordinal",
+  "Depth_m",
+  "bulan_sin",
+  "bulan_cos"
+ ],
+ "kolom_kondisi_panas": [
+  "TSA_DHW",
+  "TSA_Frequency",
+  "SSTA_DHW",
+  "SSTA_Frequency",
+  "TSA",
+  "SSTA",
+  "Temperature_Kelvin_C"
+ ],
+ "periode_uji": "2015 sampai 2019",
+ "benih_acak": 42,
+ "jumlah_kejadian_uji": 3868,
+ "laju_dasar_per_sumber_latih": {
+  "AGRRA": 0.48851184164015554,
+  "FRRP": 0.8882536382536382,
+  "Kumagai": 0.4149908592321755,
+  "Reef_Check": 0.29717103555670904
+ },
+ "pengamatan_semu_riwayat": 2
+}
