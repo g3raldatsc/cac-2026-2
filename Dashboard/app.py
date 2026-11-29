@@ -11,7 +11,7 @@ from xgboost import DMatrix
 FOLDER = Path(__file__).parent
 st.set_page_config(page_title="SIAGA KARANG", layout="wide")
 
-IRISAN_1 = "Reef Check, lokasi yang sudah punya riwayat survei"
+IRISAN_1 = "Reef Check, lokasi beriwayat survei"
 IRISAN_2 = "Reef Check, seluruh lokasi"
 IRISAN_3 = "Indonesia (seluruhnya protokol Reef Check)"
 KOMPONEN = {
@@ -53,6 +53,10 @@ def presisi_teratas(y, skor, persen):
     return positif / k
 
 
+def angka(n):
+    return f"{int(n):,}".replace(",", ".")
+
+
 def pilih_irisan(df, nama):
     if nama == IRISAN_1:
         return df[(df["sumber"] == "Reef_Check") & df["lokasi_dikenal"]]
@@ -72,7 +76,7 @@ def halaman_ringkasan(df):
     kolom1, kolom2, kolom3 = st.columns(3)
     kolom1.metric("Kriteria lapisan Bahaya yang terpenuhi", "1 dari 5", help="Satu-satunya yang terpenuhi adalah kalibrasi, dan buktinya lemah.")
     kolom2.metric("Kriteria lapisan Ketahanan yang terpenuhi", "0 dari 4")
-    kolom3.metric("Kejadian uji balik 2015 sampai 2019", f"{len(df):,}")
+    kolom3.metric("Kejadian uji balik 2015 sampai 2019", angka(len(df)))
     st.markdown("#### Apa yang ditunjukkan dashboard ini")
     st.markdown(
         "- Pada lokasi yang sudah punya riwayat survei di bawah protokol Reef Check, daftar lokasi teratas menurut skor model "
@@ -107,7 +111,7 @@ def halaman_prioritas(df):
     if nama_irisan == IRISAN_2:
         st.warning("Pada lokasi tanpa riwayat, komponen riwayat hanya berisi laju umum Reef Check dan tidak membedakan lokasi.")
     nama_komponen = kolom2.selectbox("Urutkan berdasarkan", pilihan)
-    persen = kolom3.slider("Persentase teratas yang diperiksa", 5, 30, 10, step=5) / 100
+    persen = kolom3.slider("Persentase teratas yang diperiksa", 5, 30, 10, step=5, format="%d%%") / 100
 
     kolom = KOMPONEN[nama_komponen]
     sub = pilih_irisan(df, nama_irisan).sort_values([kolom, "Sample_ID"], ascending=[False, True]).reset_index(drop=True)
@@ -117,8 +121,8 @@ def halaman_prioritas(df):
     presisi = presisi_teratas(sub["amatan_pemutihan"], sub[kolom], persen)
 
     m1, m2, m3, m4 = st.columns(4)
-    m1.metric("Kejadian pada kelompok data", f"{len(sub):,}")
-    m2.metric("Diperiksa lebih dulu", f"{k:,}")
+    m1.metric("Kejadian pada kelompok data", angka(len(sub)))
+    m2.metric("Diperiksa lebih dulu", angka(k))
     m3.metric("Benar memutih pada daftar teratas", f"{presisi:.0%}")
     m4.metric("Laju pemutihan seluruh kelompok", f"{laju:.0%}")
 
@@ -128,8 +132,9 @@ def halaman_prioritas(df):
             continue
         baris.append({"Urutkan berdasarkan": nama, "Persen benar memutih": presisi_teratas(sub["amatan_pemutihan"], sub[kol], persen)})
     perbandingan = pd.DataFrame(baris)
-    gambar = px.bar(perbandingan, x="Urutkan berdasarkan", y="Persen benar memutih", range_y=[0, 1], height=320)
-    gambar.add_hline(y=laju, line_dash="dash", annotation_text="laju dasar")
+    gambar = px.bar(perbandingan, x="Urutkan berdasarkan", y="Persen benar memutih", range_y=[0, 1], height=340, text_auto=".0%")
+    gambar.update_layout(title=f"Garis putus-putus: laju dasar kelompok ({laju:.0%})", yaxis_tickformat=".0%")
+    gambar.add_hline(y=laju, line_dash="dash")
     st.plotly_chart(gambar)
     st.caption(
         "Selisih antar komponen kecil dibandingkan ketidakpastiannya (selang 95 persen bootstrap blok lebar, lihat halaman Bukti dan batas). "
